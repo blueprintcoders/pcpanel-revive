@@ -102,7 +102,9 @@ pub fn show(info: &Info) {
         st.until = Instant::now() + if info.stay_ms > 0 { Duration::from_millis(info.stay_ms) } else { SHOW_FOR };
         unsafe {
             present(st);
-            let _ = ShowWindow(st.hwnd, SW_SHOWNOACTIVATE);
+            // Back to the front of the always-on-top windows each time: any opened since (a borderless game,
+            // say) would otherwise stay above it.
+            let _ = SetWindowPos(st.hwnd, Some(HWND_TOPMOST), 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE | SWP_SHOWWINDOW);
             SetTimer(Some(st.hwnd), TIMER, 16, None);
         }
     });

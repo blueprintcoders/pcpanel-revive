@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- **Fixed:** on Windows, the volume popup and cheat sheet could show behind other always-on-top windows, such as borderless fullscreen games. They now come to the front each time.
+
 ## v0.1.3
 
 - **Linux (experimental):** a Linux version, following nvdweem/PCPanel's approach: the panel through hidraw (with a udev rule), audio through `pactl` (PulseAudio or PipeWire), the tray and settings window through GTK and WebKitGTK. Nearly everything works, including the volume popup, cheat sheet, visualizer and alerts. Tested with a PCPanel Pro on Ubuntu; see the README for setup and limits.
