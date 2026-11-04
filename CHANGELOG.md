@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## v0.1.4
 
 - **Fixed:** on Windows, the volume popup and cheat sheet could show behind other always-on-top windows, such as borderless fullscreen games. They now come to the front each time.
 
